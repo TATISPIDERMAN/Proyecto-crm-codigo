@@ -5,7 +5,9 @@ import com.agroflow.backend.model.Usuario;
 import com.agroflow.backend.repository.ChatsRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class ChatsService {
@@ -42,6 +44,15 @@ public class ChatsService {
             throw new RuntimeException("Acceso denegado: Usuario no autenticado.");
         }
 
-        return chatsRepository.findByDestinatarioIdOrRemitenteIdOrderByFechaAsc(usuarioConsulta.getId(), idOtroUsuario);
+        Integer miId = usuarioConsulta.getId();
+
+        // Traemos los mensajes y filtramos exactamente los cruzados entre miId y idOtroUsuario
+        return chatsRepository.findAll().stream()
+                .filter(c -> c.getRemitente() != null && c.getDestinatario() != null)
+                .filter(c -> 
+                    (c.getRemitente().getId().equals(miId) && c.getDestinatario().getId().equals(idOtroUsuario)) ||
+                    (c.getRemitente().getId().equals(idOtroUsuario) && c.getDestinatario().getId().equals(miId))
+                )
+                .collect(Collectors.toList());
     }
 }
