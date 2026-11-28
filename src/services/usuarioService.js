@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:8080/api/usuarios';
+const API_URL = 'https://proyecto-crm-codigo-production.up.railway.app/api';
 
 export const loginUsuario = async (email, contrasena) => {
   const response = await axios.post(`${API_URL}/login`, { email, contrasena });
