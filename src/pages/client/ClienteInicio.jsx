@@ -5,13 +5,16 @@ import {
   Scale, 
   MapPin,
   CheckCircle2,
-  ShoppingCart
+  ShoppingCart,
+  MessageSquare, // <--- Agregá este ícono
+  X  
 } from 'lucide-react';
 import { clienteService } from '../../services/clienteService';
 import '../../styles/ClienteInicio.css';
+import Chat from '../../components/Chat'; 
+import '../../styles/Chat.css';
 
 const ClienteInicio = () => {
-  const clienteId = 3; 
 
   const [busqueda, setBusqueda] = useState('');
   const [animalSeleccionado, setAnimalSeleccionado] = useState(null);
@@ -77,6 +80,7 @@ const ClienteInicio = () => {
 
   return (
     <div className="cli-container">
+      
       <div className="cli-wrapper">
         
         {animalSeleccionado ? (
@@ -200,7 +204,8 @@ const ClienteInicio = () => {
         )}
 
       </div>
-    </div>
+
+    </div> // <--- Este es el cierre de cli-container que ya tenés
   );
 };
 

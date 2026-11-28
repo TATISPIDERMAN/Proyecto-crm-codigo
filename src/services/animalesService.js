@@ -1,4 +1,4 @@
-const API_BASE_URL = 'https://proyecto-crm-codigo-production.up.railway.app/api';
+const API_BASE_URL = 'http://localhost:8080/api';
 
 export const actualizarEstadoAnimal = async (rfid, motivo, detalles, operarioId) => {
   // 1. Busca el animal
