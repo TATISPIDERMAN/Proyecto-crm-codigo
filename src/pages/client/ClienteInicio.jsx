@@ -115,7 +115,7 @@ const ClienteInicio = () => {
                   {pedidoEnCurso ? (
                     <div style={{ padding: '15px', backgroundColor: '#e6f4ea', borderRadius: '8px', border: '1px solid #34a853', color: '#137333', textAlign: 'center' }}>
                       <CheckCircle2 style={{ display: 'inline', marginRight: '8px', verticalAlign: 'middle' }} />
-                      <strong>¡Pedido en curso!</strong> Su solicitud de compra ha sido enviada con éxito y está pendiente de aprobación.
+                      <strong>¡Pedido en curso!</strong> Su solicitud de compra ha sido enviada con éxito y está pendiente de aprobación
                     </div>
                   ) : (
                     <button 
